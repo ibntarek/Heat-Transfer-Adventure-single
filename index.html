@@ -1,0 +1,1284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a1a33">
+  <title>Heat Transfer Adventure</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ============ SVG ICON SPRITE (used with <use href="#i-...">) ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></symbol>
+    <symbol id="i-sound-on" viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z" fill="currentColor"/><path d="M16 8.5a5 5 0 010 7M18.8 5.8a9 9 0 010 12.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-sound-off" viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z" fill="currentColor"/><path d="M16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M3 7h9M18 7h3M3 17h3M12 17h9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="15" cy="7" r="3" fill="currentColor"/><circle cx="9" cy="17" r="3" fill="currentColor"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2.5" fill="currentColor"/><path d="M8 11V8a4 4 0 018 0v3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 18l-6.4 3.6L7 14.5 1.7 9.5l7.2-.9z" fill="currentColor"/></symbol>
+    <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12.5 2c.6 4.3 6 6.3 6 12.2a6.5 6.5 0 01-13 0c0-3 1.6-4.6 3-6.6.4 1.3 1.2 2.2 2 2.6C10.6 7.3 11.6 4.8 12.5 2z" fill="currentColor"/></symbol>
+    <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 2.5h6v2h-1v5l5.2 9.3a2 2 0 01-1.8 3H6.6a2 2 0 01-1.8-3L10 9.5v-5H9z" fill="currentColor"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M7 3.5h10v6a5 5 0 01-10 0z" fill="currentColor"/><path d="M7 5.5H3.8v2A3.2 3.2 0 007 10.7M17 5.5h3.2v2a3.2 3.2 0 01-3.2 3.2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="10.5" y="14" width="3" height="4" fill="currentColor"/><rect x="7" y="18" width="10" height="3" rx="1.2" fill="currentColor"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M14 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-hand" viewBox="0 0 24 24"><path d="M9 11V5a1.5 1.5 0 013 0v5l.5-.3a1.5 1.5 0 012 .9l.3-.1a1.5 1.5 0 012 1.1l.2-.1a1.5 1.5 0 012 1.5V16c0 3.3-2.4 6-6 6h-1c-2.3 0-3.5-1-4.7-2.8L4.5 15a1.5 1.5 0 012.4-1.7L9 15z" fill="currentColor"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.6" fill="currentColor"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-cycle" viewBox="0 0 24 24"><path d="M5 12a7 7 0 0112-4.9M19 12a7 7 0 01-12 4.9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M18.5 3v5h-5zM5.5 21v-5h5z" fill="currentColor"/></symbol>
+    <symbol id="i-rod" viewBox="0 0 24 24"><rect x="2" y="12" width="20" height="6" rx="3" fill="currentColor"/><path d="M6 4.5c1.6 1.4 1.6 3 0 4.5M12 4.5c1.6 1.4 1.6 3 0 4.5M18 4.5c1.6 1.4 1.6 3 0 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  </defs>
+</svg>
+
+<div id="app">
+
+  <!-- ====================== TOP BAR / NAVIGATION ====================== -->
+  <header id="topbar">
+    <button class="brand" id="btn-home" type="button" aria-label="Go to the lab entrance (Scene 1)">
+      <svg class="ico"><use href="#i-flame"/></svg>
+      <span>Heat Transfer Adventure</span>
+    </button>
+
+    <nav id="steps" aria-label="Game scenes"></nav>
+
+    <div class="tools">
+      <button class="icon-btn lang-btn" id="btn-lang" type="button" aria-label="التبديل إلى العربية"><span>عربي</span></button>
+      <button class="icon-btn" id="btn-sound" type="button" aria-label="Sound on. Click to mute" aria-pressed="false">
+        <svg class="ico"><use href="#i-sound-on"/></svg>
+      </button>
+      <button class="icon-btn" id="btn-menu" type="button" aria-label="Settings" aria-expanded="false" aria-controls="menu-pop">
+        <svg class="ico"><use href="#i-sliders"/></svg>
+      </button>
+      <div id="menu-pop" class="popover" hidden>
+        <label class="row" for="vol">
+          <span>Volume</span>
+          <input id="vol" type="range" min="0" max="100" step="5" value="50" aria-label="Volume">
+        </label>
+        <button class="btn small ghost" id="btn-reset-progress" type="button">Reset my progress</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ====================== STAGE (SCENES) ====================== -->
+  <main id="stage">
+
+    <!-- ============ SCENE 1: WELCOME TO THE SCIENCE LAB ============ -->
+    <section class="scene" id="scene-1" aria-labelledby="s1-title">
+      <div class="wall" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+      <div class="hero">
+        <!-- Professor (clickable) -->
+        <div class="char char-prof">
+          <button class="char-btn" id="char-prof" type="button" aria-label="Professor Spark. Click to hear a lab tip">
+            <img src="assets/images/professor.webp" alt="Professor Spark, a friendly cartoon scientist waving" draggable="false">
+            <span class="char-tag">Professor Spark</span>
+          </button>
+        </div>
+
+        <!-- Title card -->
+        <div class="title-card">
+          <p class="eyebrow">Science Lab &bull; Lesson Four</p>
+          <h1 id="s1-title"><span class="t1">HEAT TRANSFER</span><span class="t2">ADVENTURE</span></h1>
+          <p class="subtitle">Explore, Experiment, and Discover How Heat Moves!</p>
+          <ol class="journey" id="journey" aria-label="Your journey">
+            <li><button type="button" class="jn-btn" data-s="2"><span class="jn"><svg class="ico"><use href="#i-search"/></svg></span><b>Discover</b></button></li>
+            <li><button type="button" class="jn-btn" data-s="3"><span class="jn"><svg class="ico"><use href="#i-rod"/></svg></span><b>Conduction</b></button></li>
+            <li><button type="button" class="jn-btn" data-s="4"><span class="jn"><svg class="ico"><use href="#i-cycle"/></svg></span><b>Convection</b></button></li>
+            <li><button type="button" class="jn-btn" data-s="5"><span class="jn"><svg class="ico"><use href="#i-sun"/></svg></span><b>Radiation</b></button></li>
+            <li><button type="button" class="jn-btn" data-s="6"><span class="jn"><svg class="ico"><use href="#i-flask"/></svg></span><b>Challenge</b></button></li>
+            <li><button type="button" class="jn-btn reward" data-s="report"><span class="jn"><svg class="ico"><use href="#i-trophy"/></svg></span><b>My Report</b></button></li>
+          </ol>
+          <p class="journey-cap">Six virtual lab missions. Finish them all to earn a badge and see your detailed results report.</p>
+
+          <button class="btn big" id="btn-start" type="button">
+            <svg class="ico"><use href="#i-play"/></svg><span>START</span>
+          </button>
+
+          <div class="tip" role="status">
+            <img id="tip-avatar" src="assets/images/professor.webp" alt="" draggable="false">
+            <p id="tip-text">Welcome to my lab!</p>
+            <span id="tip-sr" class="sr-only" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <!-- Student (clickable) -->
+        <div class="char char-stud">
+          <button class="char-btn" id="char-stud" type="button" aria-label="Sam, the lab assistant. Click to hear what Sam says">
+            <img src="assets/images/student.webp" alt="Sam, a cheerful student scientist holding a green flask" draggable="false">
+            <span class="char-tag">Sam</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- ============ INTERACTIVE LAB BENCH ============ -->
+      <div class="bench" id="bench">
+        <svg id="lab-svg" viewBox="0 0 900 250" preserveAspectRatio="xMidYMax meet" role="group" aria-label="Interactive lab bench: heater, beaker of water, thermometer and two spoons">
+          <defs>
+            <linearGradient id="gWood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d49a5a"/><stop offset="1" stop-color="#8b5a2b"/></linearGradient>
+            <linearGradient id="gGlass" x1="0" x2="1">
+              <stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".18" stop-color="#fff" stop-opacity=".08"/>
+              <stop offset=".82" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#fff" stop-opacity=".38"/>
+            </linearGradient>
+            <linearGradient id="gWater" x1="0" y1="0" x2="0" y2="1">
+              <stop id="waterTop" offset="0" stop-color="#8fe3ff"/><stop id="waterBot" offset="1" stop-color="#34a9e8"/>
+            </linearGradient>
+            <linearGradient id="gMetal" x1="0" x2="1">
+              <stop offset="0" stop-color="#8f9bab"/><stop offset=".35" stop-color="#f4f7fb"/><stop offset="1" stop-color="#7c8797"/>
+            </linearGradient>
+            <linearGradient id="gWoodSpoon" x1="0" x2="1">
+              <stop offset="0" stop-color="#b9783a"/><stop offset=".4" stop-color="#e0a362"/><stop offset="1" stop-color="#9a6128"/>
+            </linearGradient>
+            <!-- Heat overlays: warm colour that climbs the handle (offset is updated by JS) -->
+            <linearGradient id="gHeatMetal" x1="0" y1="1" x2="0" y2="0">
+              <stop offset="0" stop-color="#ff5e00" stop-opacity=".95"/>
+              <stop id="heatMetal" offset="0" stop-color="#ff8a1f" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="gHeatWood" x1="0" y1="1" x2="0" y2="0">
+              <stop offset="0" stop-color="#ff5e00" stop-opacity=".85"/>
+              <stop id="heatWood" offset="0" stop-color="#ff8a1f" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="gGreen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b6ff6a"/><stop offset="1" stop-color="#4fc417"/></linearGradient>
+            <linearGradient id="gBlue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a6b8ff"/><stop offset="1" stop-color="#5a6ef0"/></linearGradient>
+            <clipPath id="clipBeaker"><path d="M273,72 L273,192 Q273,197 278,197 L382,197 Q387,197 387,192 L387,72 Z"/></clipPath>
+            <clipPath id="clipCold"><path d="M593,102 L593,192 Q593,197 598,197 L662,197 Q667,197 667,192 L667,102 Z"/></clipPath>
+            <clipPath id="clipFlask"><path d="M722,124 L698,190 Q695,198 704,198 L756,198 Q765,198 762,190 L738,124 Z"/></clipPath>
+          </defs>
+
+          <!-- Bench top (extends beyond the viewBox so it always reaches both edges) -->
+          <rect x="-3000" y="224" width="6900" height="3000" fill="url(#gWood)"/>
+          <rect x="-3000" y="224" width="6900" height="5" fill="#f0c38a" opacity=".55"/>
+          <g class="bench-labels" aria-hidden="true">
+            <text x="118" y="246" text-anchor="middle">SPOONS</text>
+            <text id="heaterLabel" x="330" y="246" text-anchor="middle">HEATER: OFF</text>
+            <text x="680" y="246" text-anchor="middle" class="decor">SAMPLES</text>
+          </g>
+
+          <!-- ===== Right side: decoration that is also clickable ===== -->
+          <g class="decor">
+            <!-- Cold beaker with green liquid (fizz on click) -->
+            <g id="coldBeaker" role="button" tabindex="0" aria-label="Beaker with green liquid. Click to make it fizz" class="touchable">
+              <rect x="580" y="90" width="100" height="116" fill="transparent"/>
+              <rect x="593" y="118" width="74" height="79" fill="url(#gGreen)" clip-path="url(#clipCold)" opacity=".92"/>
+              <g id="fizzLayer" clip-path="url(#clipCold)"></g>
+              <path d="M593,102 L593,192 Q593,197 598,197 L662,197 Q667,197 667,192 L667,102" fill="url(#gGlass)" stroke="#fff" stroke-opacity=".75" stroke-width="3"/>
+              <path d="M587,102 H673" stroke="#fff" stroke-opacity=".8" stroke-width="3" stroke-linecap="round"/>
+              <path d="M655,130h8M655,150h8M655,170h8" stroke="#fff" stroke-opacity=".6" stroke-width="2"/>
+            </g>
+            <!-- Conical flask (wobbles on click) -->
+            <g id="flask" role="button" tabindex="0" aria-label="Blue flask. Click to swirl it" class="touchable">
+              <g id="flaskBody">
+                <rect x="690" y="100" width="82" height="106" fill="transparent"/>
+                <path d="M722,124 L698,190 Q695,198 704,198 L756,198 Q765,198 762,190 L738,124 Z" fill="url(#gBlue)" clip-path="url(#clipFlask)" opacity=".92"/>
+                <path d="M722,100 L722,124 L698,190 Q695,198 704,198 L756,198 Q765,198 762,190 L738,124 L738,100" fill="url(#gGlass)" stroke="#fff" stroke-opacity=".75" stroke-width="3" stroke-linejoin="round"/>
+                <path d="M717,100 H743" stroke="#fff" stroke-opacity=".85" stroke-width="3" stroke-linecap="round"/>
+              </g>
+            </g>
+            <!-- Room thermometer -->
+            <g aria-hidden="true">
+              <rect x="813" y="70" width="12" height="118" rx="6" fill="#fff" fill-opacity=".18" stroke="#fff" stroke-opacity=".7" stroke-width="2.5"/>
+              <circle cx="819" cy="196" r="12" fill="#ff4d4d" stroke="#fff" stroke-opacity=".7" stroke-width="2.5"/>
+              <rect x="816" y="116" width="6" height="80" fill="#ff4d4d"/>
+              <path d="M830 84h8M830 104h8M830 124h8M830 144h8M830 164h8" stroke="#fff" stroke-opacity=".6" stroke-width="2"/>
+              <text x="819" y="62" text-anchor="middle" class="tiny">ROOM 24°C</text>
+            </g>
+          </g>
+
+          <!-- ===== Heater (hot plate) ===== -->
+          <g id="heater" role="button" tabindex="0" aria-pressed="false" aria-label="Heater. Click to switch on" class="touchable">
+            <rect x="236" y="192" width="188" height="40" fill="transparent"/>
+            <rect x="250" y="200" width="160" height="24" rx="7" fill="#46566e" stroke="#26334a" stroke-width="2"/>
+            <rect id="plateTop" x="254" y="200" width="152" height="6" rx="3" fill="#7b8aa3"/>
+            <circle cx="276" cy="214" r="6" fill="#1a2438" stroke="#9fb0c9" stroke-width="1.5"/>
+            <line id="knobLine" x1="276" y1="214" x2="276" y2="209" stroke="#ffd23f" stroke-width="2" stroke-linecap="round"/>
+            <circle id="led" cx="392" cy="214" r="4.5" fill="#5a2020"/>
+          </g>
+          <circle id="ringHeater" class="hint-ring" cx="330" cy="212" r="34" fill="none"/>
+
+          <!-- ===== Beaker back + thermometer + spoons ===== -->
+          <g id="beakerBack">
+            <!-- thermometer sits inside the beaker -->
+            <g id="thermo" aria-hidden="true">
+              <rect x="368" y="34" width="12" height="156" rx="6" fill="#fff" fill-opacity=".2" stroke="#fff" stroke-opacity=".85" stroke-width="2.5"/>
+              <circle cx="374" cy="188" r="10" fill="#ff4d4d" stroke="#fff" stroke-opacity=".85" stroke-width="2.5"/>
+              <rect id="mercury" x="371" y="150" width="6" height="40" fill="#ff4d4d"/>
+              <path d="M382 52h7M382 72h7M382 92h7M382 112h7M382 132h7M382 152h7" stroke="#fff" stroke-opacity=".7" stroke-width="2"/>
+            </g>
+          </g>
+
+          <g id="gSpoons">
+            <!-- Metal spoon (origin = centre of the bowl; handle points up) -->
+            <g id="spoonMetal" class="spoon touchable" role="button" tabindex="0" aria-label="Metal spoon. Drag it into the hot water, or press Enter to move it">
+              <rect x="-17" y="-162" width="34" height="196" fill="transparent"/>
+              <rect x="-4" y="-150" width="8" height="142" rx="4" fill="url(#gMetal)" stroke="#5d6879" stroke-width="1.2"/>
+              <rect x="-4" y="-150" width="8" height="142" rx="4" fill="url(#gHeatMetal)"/>
+              <ellipse cx="0" cy="0" rx="13" ry="17" fill="url(#gMetal)" stroke="#5d6879" stroke-width="1.5"/>
+              <ellipse cx="-3" cy="-3" rx="4" ry="8" fill="#fff" opacity=".55"/>
+            </g>
+            <!-- Wooden spoon -->
+            <g id="spoonWood" class="spoon touchable" role="button" tabindex="0" aria-label="Wooden spoon. Drag it into the hot water, or press Enter to move it">
+              <rect x="-17" y="-162" width="34" height="196" fill="transparent"/>
+              <rect x="-4.5" y="-150" width="9" height="142" rx="4.5" fill="url(#gWoodSpoon)" stroke="#6d4118" stroke-width="1.2"/>
+              <rect x="-4.5" y="-150" width="9" height="142" rx="4.5" fill="url(#gHeatWood)"/>
+              <ellipse cx="0" cy="0" rx="13" ry="17" fill="url(#gWoodSpoon)" stroke="#6d4118" stroke-width="1.5"/>
+              <path d="M-5 -8q2 8 0 16M4 -9q-2 9 0 17" stroke="#7a4b1d" stroke-width="1.2" fill="none" opacity=".7"/>
+            </g>
+          </g>
+
+          <!-- ===== Water in front (tints anything submerged) ===== -->
+          <g clip-path="url(#clipBeaker)" style="pointer-events:none">
+            <rect id="water" x="270" y="102" width="120" height="96" fill="url(#gWater)" opacity=".86"/>
+            <rect x="270" y="102" width="120" height="3" fill="#fff" opacity=".5"/>
+            <g id="bubbleLayer"></g>
+          </g>
+          <g id="beakerGlass" style="pointer-events:none">
+            <path d="M273,72 L273,192 Q273,197 278,197 L382,197 Q387,197 387,192 L387,72" fill="url(#gGlass)" stroke="#fff" stroke-opacity=".8" stroke-width="3.5"/>
+            <path d="M265,72 H395" stroke="#fff" stroke-opacity=".85" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M290,120h10M290,150h10M290,180h10" stroke="#fff" stroke-opacity=".55" stroke-width="2"/>
+          </g>
+          <g id="steamLayer" style="pointer-events:none"></g>
+
+          <!-- ===== Digital read-out panel ===== -->
+          <g id="panel" aria-hidden="true" style="pointer-events:none">
+            <rect x="418" y="58" width="132" height="158" rx="12" fill="#06122a" stroke="#27d3f0" stroke-width="2.5"/>
+            <text x="430" y="82" class="p-label">WATER</text>
+            <text id="valWater" x="430" y="106" class="p-val">25°C</text>
+            <text x="430" y="130" class="p-label">METAL HANDLE</text>
+            <text id="valMetal" x="430" y="154" class="p-val dim">—</text>
+            <text x="430" y="178" class="p-label">WOOD HANDLE</text>
+            <text id="valWood" x="430" y="202" class="p-val dim">—</text>
+          </g>
+
+          <!-- ===== Layer for the item being dragged (always on top) ===== -->
+          <g id="gTop"></g>
+          <circle id="ringSpoon" class="hint-ring" cx="70" cy="200" r="34" fill="none" style="display:none"/>
+        </svg>
+      </div>
+
+      <!-- ============ MISSION BRIEFING (shown after START) ============ -->
+      <div class="modal" id="briefing" hidden role="dialog" aria-modal="true" aria-labelledby="brief-title">
+        <div class="modal-card">
+          <div class="brief-chars" aria-hidden="true">
+            <img src="assets/images/professor.webp" alt="" draggable="false">
+            <img src="assets/images/student.webp" alt="" draggable="false">
+          </div>
+          <div class="brief-body">
+            <h2 id="brief-title">Your Lab Plan</h2>
+            <p class="brief-text" id="brief-text"></p>
+            <ul class="missions">
+              <li><span class="m-ico c1"><svg class="ico"><use href="#i-search"/></svg></span><div><b>EXPLORE</b><span>Discover the three methods of heat transfer.</span></div></li>
+              <li><span class="m-ico c2"><svg class="ico"><use href="#i-flask"/></svg></span><div><b>EXPERIMENT</b><span>Run virtual labs on conduction, convection and radiation.</span></div></li>
+              <li><span class="m-ico c3"><svg class="ico"><use href="#i-flame"/></svg></span><div><b>CHALLENGE</b><span>Solve the final challenge and earn up to 5 stars.</span></div></li>
+              <li><span class="m-ico c4"><svg class="ico"><use href="#i-trophy"/></svg></span><div><b>REWARD</b><span>Earn a badge and get a detailed report of your results.</span></div></li>
+            </ul>
+            <div class="brief-actions">
+              <button class="btn ghost" id="btn-brief-back" type="button"><svg class="ico"><use href="#i-back"/></svg><span>Back to the lab</span></button>
+              <button class="btn big" id="btn-go" type="button"><span>LET'S GO!</span><svg class="ico"><use href="#i-play"/></svg></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SCENE 2: DISCOVER THE THREE METHODS ============ -->
+    <section class="scene" id="scene-2" aria-labelledby="s2-title">
+      <div class="wall" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+
+      <header class="s2-head">
+        <div class="s2-title">
+          <p class="eyebrow">Mission 1</p>
+          <h2 id="s2-title">Discover the Three Methods</h2>
+          <p class="s2-sub">Heat always flows from hotter places to cooler places. It can travel in <b>three ways</b>. Visit every station and run the experiment!</p>
+        </div>
+        <ol class="s2-progress" aria-label="Stations explored">
+          <li id="pg-cond" class="c-cond"><svg class="ico"><use href="#i-check"/></svg><span>Conduction</span></li>
+          <li id="pg-conv" class="c-conv"><svg class="ico"><use href="#i-check"/></svg><span>Convection</span></li>
+          <li id="pg-rad"  class="c-rad"><svg class="ico"><use href="#i-check"/></svg><span>Radiation</span></li>
+        </ol>
+      </header>
+
+      <!-- Station selector (shown on small screens only) -->
+      <div class="stn-tabs" role="tablist" aria-label="Choose a station">
+        <button type="button" role="tab" class="stn-tab c-cond active" data-st="cond" aria-selected="true"><svg class="ico"><use href="#i-rod"/></svg><span>Conduction</span><svg class="ico tick"><use href="#i-check"/></svg></button>
+        <button type="button" role="tab" class="stn-tab c-conv" data-st="conv" aria-selected="false"><svg class="ico"><use href="#i-cycle"/></svg><span>Convection</span><svg class="ico tick"><use href="#i-check"/></svg></button>
+        <button type="button" role="tab" class="stn-tab c-rad" data-st="rad" aria-selected="false"><svg class="ico"><use href="#i-sun"/></svg><span>Radiation</span><svg class="ico tick"><use href="#i-check"/></svg></button>
+      </div>
+
+      <div class="stations">
+
+        <!-- ===== STATION 1: CONDUCTION ===== -->
+        <article class="station c-cond active" id="st-cond" aria-labelledby="h-cond">
+          <header class="stn-head">
+            <span class="stn-ico"><svg class="ico"><use href="#i-rod"/></svg></span>
+            <h3 id="h-cond">CONDUCTION</h3>
+            <span class="stn-badge" id="badge-cond">Try it!</span>
+          </header>
+
+          <svg class="stn-svg" id="svg-cond" viewBox="0 0 400 230" role="group" aria-label="Conduction experiment. Drag the rod onto the hot plate.">
+            <defs>
+              <linearGradient id="gRodMetal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef3fa"/><stop offset=".55" stop-color="#9aa7ba"/><stop offset="1" stop-color="#5f6b7d"/></linearGradient>
+              <linearGradient id="gRodWood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e0a362"/><stop offset=".55" stop-color="#b9783a"/><stop offset="1" stop-color="#8a5421"/></linearGradient>
+              <linearGradient id="gPlateBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a6a8c"/><stop offset="1" stop-color="#2a3550"/></linearGradient>
+              <radialGradient id="gPlateGlow"><stop offset="0" stop-color="#ff6a00" stop-opacity=".85"/><stop offset="1" stop-color="#ff6a00" stop-opacity="0"/></radialGradient>
+            </defs>
+            <rect class="stn-floor" x="0" y="200" width="400" height="30"/>
+            <g aria-hidden="true">
+              <rect x="372" y="84" width="9" height="116" rx="3" fill="#5b6c86"/>
+              <rect x="118" y="84" width="263" height="8" rx="3" fill="#6b7d99"/>
+              <rect x="268" y="168" width="34" height="32" rx="4" fill="#9a6a35" stroke="#5c3a18" stroke-width="1.5"/>
+            </g>
+            <ellipse id="plateGlow" cx="66" cy="160" rx="84" ry="40" fill="url(#gPlateGlow)" opacity=".55"/>
+            <rect x="20" y="168" width="92" height="32" rx="8" fill="url(#gPlateBody)" stroke="#1d2640" stroke-width="2"/>
+            <rect id="plateHot" x="24" y="168" width="84" height="7" rx="3.5" fill="#ff6a1a"/>
+            <text x="66" y="192" text-anchor="middle" class="stn-cap" style="fill:#ffd9b0">HOT PLATE</text>
+            <circle id="ringCond" class="hint-ring" cx="66" cy="158" r="38" fill="none"/>
+
+            <g id="rodG" role="button" tabindex="0" aria-label="Rod. Drag it onto the hot plate, or press Enter to move it" class="touchable rod">
+              <rect x="-8" y="-24" width="278" height="48" fill="transparent"/>
+              <rect id="rodBody" x="0" y="-13" width="262" height="26" rx="13" fill="url(#gRodMetal)" fill-opacity=".7" stroke="#44506a" stroke-width="2"/>
+              <g id="rodParts"></g>
+              <g aria-hidden="true">
+                <rect x="140" y="-45" width="122" height="23" rx="8" fill="#06122a" stroke="#27d3f0" stroke-width="2"/>
+                <text id="rodTag" x="201" y="-29" text-anchor="middle" class="stn-val">Far end: 25°C</text>
+              </g>
+            </g>
+            <text id="rodNote" x="200" y="104" text-anchor="middle" class="stn-note" opacity="0">Particles vibrate, but stay in place</text>
+          </svg>
+
+          <div class="stn-controls" role="radiogroup" aria-label="Rod material">
+            <button type="button" class="chip on" data-mat="metal" role="radio" aria-checked="true"><span class="sw sw-metal"></span>Metal rod</button>
+            <button type="button" class="chip" data-mat="wood" role="radio" aria-checked="false"><span class="sw sw-wood"></span>Wooden rod</button>
+          </div>
+          <p class="stn-how"><svg class="ico"><use href="#i-hand"/></svg><span>Drag the rod onto the hot plate (or tap it).</span></p>
+          <p class="stn-explain"><b>Conduction</b> is heat transfer through a <b>solid</b>. Particles vibrate and pass energy to their neighbours, but they stay in place. Metals are good <b>thermal conductors</b>; wood is a <b>thermal insulator</b>.</p>
+          <p class="stn-example"><b>Real life:</b> a metal spoon in hot soup gets hot.</p>
+        </article>
+
+        <!-- ===== STATION 2: CONVECTION ===== -->
+        <article class="station c-conv" id="st-conv" aria-labelledby="h-conv">
+          <header class="stn-head">
+            <span class="stn-ico"><svg class="ico"><use href="#i-cycle"/></svg></span>
+            <h3 id="h-conv">CONVECTION</h3>
+            <span class="stn-badge" id="badge-conv">Try it!</span>
+          </header>
+
+          <svg class="stn-svg" id="svg-conv" viewBox="0 0 400 230" role="group" aria-label="Convection experiment. Switch on the burner under the beaker of water.">
+            <defs>
+              <linearGradient id="gCvWater" x1="0" y1="0" x2="0" y2="1"><stop id="cvWaterTop" offset="0" stop-color="#8fe3ff"/><stop id="cvWaterBot" offset="1" stop-color="#34a9e8"/></linearGradient>
+              <linearGradient id="gCvGlass" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".18" stop-color="#fff" stop-opacity=".08"/><stop offset=".82" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#fff" stop-opacity=".38"/></linearGradient>
+              <clipPath id="clipCv"><rect x="124" y="42" width="152" height="108" rx="5"/></clipPath>
+              <marker id="arrO" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ff7a14"/></marker>
+              <marker id="arrB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ffffff"/></marker>
+            </defs>
+            <rect class="stn-floor" x="0" y="200" width="400" height="30"/>
+            <g aria-hidden="true" stroke="#46566e" stroke-linecap="round">
+              <path d="M126 160 L114 200 M274 160 L286 200" stroke-width="5" fill="none"/>
+              <rect x="110" y="156" width="180" height="5" rx="2" fill="#46566e" stroke="none"/>
+            </g>
+
+            <g id="burner" role="button" tabindex="0" aria-pressed="false" aria-label="Burner. Click to switch on" class="touchable">
+              <rect x="150" y="150" width="100" height="52" fill="transparent"/>
+              <rect x="188" y="190" width="24" height="10" rx="3" fill="#7b8aa3"/>
+              <rect x="196" y="180" width="8" height="11" fill="#5d6c85"/>
+              <path id="flameConv" d="M200 182 C190 179 190 171 196 165 C197 169 199 170 200 168 C200 164 203 162 202 156 C210 165 212 177 200 182Z" fill="#ff8a1f"/>
+              <path id="flameCore" d="M200 182 C195 180 196 175 199 171 C203 175 205 179 200 182Z" fill="#ffe27a"/>
+            </g>
+            <circle id="ringConv" class="hint-ring" cx="200" cy="176" r="30" fill="none"/>
+
+            <!-- water + moving particles -->
+            <g clip-path="url(#clipCv)">
+              <rect x="124" y="42" width="152" height="108" fill="url(#gCvWater)" opacity=".9"/>
+              <g id="cvParticles"></g>
+              <g id="cvArrows" opacity="0" fill="none" stroke-width="3.5" stroke-linecap="round">
+                <path d="M200 134 L200 78" stroke="#ff7a14" marker-end="url(#arrO)"/>
+                <path d="M194 58 Q172 58 152 68" stroke="#ff7a14" marker-end="url(#arrO)"/>
+                <path d="M206 58 Q228 58 248 68" stroke="#ff7a14" marker-end="url(#arrO)"/>
+                <path d="M138 74 L138 122" stroke="#ffffff" marker-end="url(#arrB)"/>
+                <path d="M262 74 L262 122" stroke="#ffffff" marker-end="url(#arrB)"/>
+                <path d="M146 134 Q168 138 186 136" stroke="#ffffff" marker-end="url(#arrB)"/>
+                <path d="M254 134 Q232 138 214 136" stroke="#ffffff" marker-end="url(#arrB)"/>
+              </g>
+            </g>
+            <path d="M120 22 L120 146 Q120 152 128 152 L272 152 Q280 152 280 146 L280 22" fill="url(#gCvGlass)" stroke="#fff" stroke-opacity=".8" stroke-width="3.5"/>
+            <path d="M112 22 H288" stroke="#fff" stroke-opacity=".85" stroke-width="3.5" stroke-linecap="round"/>
+
+            <g id="cvLabels" opacity="0" aria-hidden="true">
+              <text x="340" y="104" text-anchor="middle" class="stn-note" style="fill:#ffb36b">Warm water</text>
+              <text x="340" y="120" text-anchor="middle" class="stn-note" style="fill:#ffb36b">rises ↑</text>
+              <text x="58" y="104" text-anchor="middle" class="stn-note" style="fill:#d9f3ff">Cool water</text>
+              <text x="58" y="120" text-anchor="middle" class="stn-note" style="fill:#d9f3ff">sinks ↓</text>
+            </g>
+            <g aria-hidden="true">
+              <rect x="298" y="12" width="94" height="46" rx="10" fill="#06122a" stroke="#27d3f0" stroke-width="2"/>
+              <text x="345" y="29" text-anchor="middle" class="stn-lab">WATER</text>
+              <text id="cvTemp" x="345" y="50" text-anchor="middle" class="stn-val">25°C</text>
+            </g>
+          </svg>
+
+          <div class="stn-controls">
+            <button type="button" class="chip toggle" id="btn-conv" aria-pressed="false"><svg class="ico"><use href="#i-flame"/></svg><span>Burner: OFF</span></button>
+          </div>
+          <p class="stn-how"><svg class="ico"><use href="#i-hand"/></svg><span>Switch on the burner and watch the water particles.</span></p>
+          <p class="stn-explain"><b>Convection</b> is heat transfer by the movement of <b>liquids or gases</b>. Heated particles move faster, spread out, become less dense and rise. Cooler, denser fluid sinks to take its place. This circulation is a <b>convection current</b>.</p>
+          <p class="stn-example"><b>Real life:</b> a space heater warms a room; a sea breeze blows in from the sea.</p>
+        </article>
+
+        <!-- ===== STATION 3: RADIATION ===== -->
+        <article class="station c-rad" id="st-rad" aria-labelledby="h-rad">
+          <header class="stn-head">
+            <span class="stn-ico"><svg class="ico"><use href="#i-sun"/></svg></span>
+            <h3 id="h-rad">RADIATION</h3>
+            <span class="stn-badge" id="badge-rad">Try it!</span>
+          </header>
+
+          <svg class="stn-svg" id="svg-rad" viewBox="0 0 400 230" role="group" aria-label="Radiation experiment. Switch on the Sun and watch the object warm up.">
+            <defs>
+              <radialGradient id="gSpace" cx=".25" cy=".5" r="1"><stop offset="0" stop-color="#1b2c60"/><stop offset="1" stop-color="#050b1c"/></radialGradient>
+              <radialGradient id="gSun"><stop offset="0" stop-color="#fff3a0"/><stop offset=".6" stop-color="#ffc93a"/><stop offset="1" stop-color="#ff8a1f"/></radialGradient>
+              <radialGradient id="gSunGlow"><stop offset="0" stop-color="#ffb347" stop-opacity=".8"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient>
+            </defs>
+            <rect width="400" height="230" fill="url(#gSpace)"/>
+            <g id="stars" aria-hidden="true"></g>
+            <circle id="sunGlow" cx="62" cy="112" r="82" fill="url(#gSunGlow)" opacity="0"/>
+            <g id="waves" fill="none" stroke="#ffd23f" stroke-width="2.6" stroke-linecap="round" opacity="0"></g>
+            <g id="sunG" role="button" tabindex="0" aria-pressed="false" aria-label="The Sun. Click to switch on" class="touchable">
+              <circle cx="62" cy="112" r="50" fill="transparent"/>
+              <g id="sunRays" stroke="#ffc93a" stroke-width="4" stroke-linecap="round"></g>
+              <circle cx="62" cy="112" r="34" fill="url(#gSun)"/>
+            </g>
+            <circle id="ringRad" class="hint-ring" cx="62" cy="112" r="46" fill="none"/>
+            <text id="waveLbl" x="205" y="22" text-anchor="middle" class="stn-note" opacity="0" style="fill:#ffe9a6">ELECTROMAGNETIC WAVES (infrared)</text>
+            <text x="200" y="220" text-anchor="middle" class="stn-note" style="fill:#9fb6e8">EMPTY SPACE: no air, no contact</text>
+
+            <g id="objG" role="button" tabindex="0" aria-label="Test object. Drag it left or right, or use the arrow keys" class="touchable" transform="translate(290 118)">
+              <rect x="-36" y="-44" width="86" height="96" fill="transparent"/>
+              <rect x="-28" y="-38" width="56" height="76" rx="9" fill="#2b3140" stroke="#8fa0bd" stroke-width="2.5"/>
+              <rect id="objGlow" x="-28" y="-38" width="56" height="76" rx="9" fill="#ff5a1f" opacity="0"/>
+              <text x="0" y="4" text-anchor="middle" class="stn-lab" style="fill:#cfd9ee">OBJECT</text>
+              <rect x="36" y="-40" width="9" height="74" rx="4.5" fill="#fff" fill-opacity=".18" stroke="#fff" stroke-opacity=".75" stroke-width="2"/>
+              <circle cx="40.5" cy="38" r="8" fill="#ff4d4d" stroke="#fff" stroke-opacity=".75" stroke-width="2"/>
+              <rect id="radMerc" x="38" y="0" width="5" height="40" fill="#ff4d4d"/>
+              <rect x="-33" y="-78" width="72" height="24" rx="9" fill="#06122a" stroke="#27d3f0" stroke-width="2"/>
+              <text id="radTemp" x="3" y="-62" text-anchor="middle" class="stn-val">20°C</text>
+              <text x="3" y="68" text-anchor="middle" class="stn-note" style="fill:#fff">◀ drag ▶</text>
+            </g>
+          </svg>
+
+          <div class="stn-controls">
+            <button type="button" class="chip toggle" id="btn-rad" aria-pressed="false"><svg class="ico"><use href="#i-sun"/></svg><span>Sun: OFF</span></button>
+          </div>
+          <p class="stn-how"><svg class="ico"><use href="#i-hand"/></svg><span>Switch on the Sun. Drag the object closer or farther.</span></p>
+          <p class="stn-explain"><b>Radiation</b> is heat transfer by <b>electromagnetic waves</b> such as infrared rays. It needs no particles, so it can cross <b>empty space</b> without any contact.</p>
+          <p class="stn-example"><b>Real life:</b> heat from the Sun reaches the Earth; you feel warmth from a fire without touching it.</p>
+        </article>
+      </div>
+
+      <footer class="s2-foot">
+        <div class="tip s2-tip" role="status">
+          <img id="s2-avatar" src="assets/images/professor.webp" alt="" draggable="false">
+          <p id="s2-tip-text">Visit each station and try the experiment!</p>
+          <span id="s2-tip-sr" class="sr-only" aria-live="polite"></span>
+        </div>
+        <button class="btn big locked" id="btn-next2" type="button" aria-disabled="true">
+          <span id="next2-label">Explore all 3 stations</span><svg class="ico"><use href="#i-lock"/></svg>
+        </button>
+      </footer>
+    </section>
+
+    <!-- ============ SCENE 3: CONDUCTION LAB ============ -->
+    <section class="scene" id="scene-3" aria-labelledby="s3-title">
+      <div class="wall" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+
+      <header class="s3-head">
+        <div>
+          <p class="eyebrow">Mission 2 &bull; Heat transfer by conduction</p>
+          <h2 id="s3-title">Conduction Lab</h2>
+        </div>
+        <div class="part-tabs" role="tablist" aria-label="Experiment parts">
+          <button type="button" class="part-tab active" role="tab" data-part="1" aria-selected="true"><b>1</b><span>The Spoon Experiment</span><svg class="ico tick"><use href="#i-check"/></svg></button>
+          <button type="button" class="part-tab locked" role="tab" data-part="2" aria-selected="false" aria-disabled="true"><b>2</b><span>Iron vs Copper Rods</span><svg class="ico lockic"><use href="#i-lock"/></svg><svg class="ico tick"><use href="#i-check"/></svg></button>
+        </div>
+      </header>
+
+      <!-- ================= PART 1: SPOONS ================= -->
+      <div class="part active" id="part-1">
+        <div class="lab3">
+          <div class="lab3-stage">
+            <svg class="lab3-svg" id="svg-spoons" viewBox="0 0 640 420" role="group" aria-label="Spoon experiment: a metal, a wooden and a plastic spoon, a beaker of boiling water and a thermometer">
+              <defs>
+                <linearGradient id="gSpM" x1="0" x2="1"><stop offset="0" stop-color="#8f9bab"/><stop offset=".35" stop-color="#f4f7fb"/><stop offset="1" stop-color="#7c8797"/></linearGradient>
+                <linearGradient id="gSpW" x1="0" x2="1"><stop offset="0" stop-color="#b9783a"/><stop offset=".4" stop-color="#e0a362"/><stop offset="1" stop-color="#9a6128"/></linearGradient>
+                <linearGradient id="gSpP" x1="0" x2="1"><stop offset="0" stop-color="#1c9fb3"/><stop offset=".4" stop-color="#6fe0ee"/><stop offset="1" stop-color="#1585a0"/></linearGradient>
+                <linearGradient id="gGlass3" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".15" stop-color="#fff" stop-opacity=".08"/><stop offset=".85" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#fff" stop-opacity=".38"/></linearGradient>
+                <linearGradient id="gWater3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fe6ff"/><stop offset="1" stop-color="#4db4ee"/></linearGradient>
+                <linearGradient id="gPlate3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a6a8c"/><stop offset="1" stop-color="#2a3550"/></linearGradient>
+                <clipPath id="clipBeaker3"><path d="M253,200 L253,362 Q253,365 256,365 L424,365 Q427,365 427,362 L427,200 Z"/></clipPath>
+              </defs>
+              <rect class="stn-floor" x="-400" y="392" width="1440" height="200"/>
+
+              <!-- heater (always hot) -->
+              <rect x="238" y="368" width="204" height="24" rx="8" fill="url(#gPlate3)" stroke="#1d2640" stroke-width="2"/>
+              <rect x="244" y="368" width="192" height="6" rx="3" fill="#ff6a1a"/>
+              <text x="340" y="387" text-anchor="middle" class="stn-cap" style="fill:#ffd9b0;font-size:10px">HEATER</text>
+
+              <!-- spoon labels (positioned by JS) -->
+              <g id="spLabels" aria-hidden="true">
+                <text id="lbMetal" class="sp-lab">METAL</text>
+                <text id="lbWood" class="sp-lab">WOOD</text>
+                <text id="lbPlastic" class="sp-lab">PLASTIC</text>
+              </g>
+
+              <!-- the three spoons: origin = centre of the bowl, handle points up -->
+              <g id="gSpoons3">
+                <g id="spMetal" class="spoon touchable" role="button" tabindex="0" aria-label="Metal spoon. Drag it into the boiling water, or press Enter to move it">
+                  <rect x="-20" y="-196" width="40" height="224" fill="transparent"/>
+                  <rect x="-8" y="-186" width="16" height="174" rx="8" fill="url(#gSpM)" fill-opacity=".72" stroke="#5d6879" stroke-width="1.5"/>
+                  <g class="dots"></g>
+                  <ellipse cx="0" cy="0" rx="15" ry="19" fill="url(#gSpM)" stroke="#5d6879" stroke-width="1.6"/><ellipse cx="-4" cy="-3" rx="4" ry="9" fill="#fff" opacity=".5"/>
+                </g>
+                <g id="spWood" class="spoon touchable" role="button" tabindex="0" aria-label="Wooden spoon. Drag it into the boiling water, or press Enter to move it">
+                  <rect x="-20" y="-196" width="40" height="224" fill="transparent"/>
+                  <rect x="-8" y="-186" width="16" height="174" rx="8" fill="url(#gSpW)" fill-opacity=".78" stroke="#6d4118" stroke-width="1.5"/>
+                  <g class="dots"></g>
+                  <ellipse cx="0" cy="0" rx="15" ry="19" fill="url(#gSpW)" stroke="#6d4118" stroke-width="1.6"/><path d="M-5 -9q2 9 0 18M5 -10q-2 10 0 19" stroke="#7a4b1d" stroke-width="1.3" fill="none" opacity=".7"/>
+                </g>
+                <g id="spPlastic" class="spoon touchable" role="button" tabindex="0" aria-label="Plastic spoon. Drag it into the boiling water, or press Enter to move it">
+                  <rect x="-20" y="-196" width="40" height="224" fill="transparent"/>
+                  <rect x="-8" y="-186" width="16" height="174" rx="8" fill="url(#gSpP)" fill-opacity=".75" stroke="#0e6479" stroke-width="1.5"/>
+                  <g class="dots"></g>
+                  <ellipse cx="0" cy="0" rx="15" ry="19" fill="url(#gSpP)" stroke="#0e6479" stroke-width="1.6"/><ellipse cx="-4" cy="-3" rx="4" ry="9" fill="#fff" opacity=".5"/>
+                </g>
+              </g>
+
+              <!-- boiling water in front of the submerged parts -->
+              <g clip-path="url(#clipBeaker3)" style="pointer-events:none">
+                <rect x="253" y="235" width="174" height="131" fill="url(#gWater3)" opacity=".78"/>
+                <rect x="253" y="235" width="174" height="3" fill="#fff" opacity=".55"/>
+                <g id="slBubbles"></g>
+              </g>
+              <g style="pointer-events:none">
+                <path d="M253,200 L253,362 Q253,365 256,365 L424,365 Q427,365 427,362 L427,200" fill="url(#gGlass3)" stroke="#fff" stroke-opacity=".8" stroke-width="3.5"/>
+                <path d="M245,200 H435" stroke="#fff" stroke-opacity=".85" stroke-width="3.5" stroke-linecap="round"/>
+                <path d="M262,260h12M262,300h12M262,340h12" stroke="#fff" stroke-opacity=".55" stroke-width="2"/>
+              </g>
+              <g id="slSteam" style="pointer-events:none"></g>
+
+              <!-- read-out panel -->
+              <g id="slPanel" aria-hidden="true" style="pointer-events:none">
+                <rect x="462" y="14" width="168" height="62" rx="12" fill="#06122a" stroke="#27d3f0" stroke-width="2.5"/>
+                <text x="476" y="36" class="p-label">TIME</text>
+                <text id="slTime" x="476" y="66" class="p-val" style="font-size:28px">0:00</text>
+                <text id="slSpeed" x="618" y="36" text-anchor="end" class="p-label" style="fill:#ffd23f">×4</text>
+                <rect x="462" y="86" width="168" height="112" rx="12" fill="#06122a" stroke="#ffd23f" stroke-width="2.5"/>
+                <text x="476" y="108" class="p-label">THERMOMETER</text>
+                <text id="slProbeName" x="476" y="128" class="p-note">Put it on a handle tip</text>
+                <text id="slProbeVal" x="476" y="170" class="p-val" style="font-size:36px">—</text>
+                <text id="slProbeFeel" x="476" y="190" class="p-label" style="fill:#9fb6e8"></text>
+                <rect x="462" y="208" width="168" height="30" rx="10" fill="#06122a" stroke="#ff8a1f" stroke-width="2"/>
+                <text x="476" y="228" class="p-label" style="fill:#ffb36b;font-size:11px">BOILING WATER: 100°C</text>
+              </g>
+
+              <!-- thermometer (draggable). origin = bulb centre -->
+              <g id="probe" class="touchable probe" role="button" tabindex="0" aria-label="Thermometer. Drag it onto the tip of a spoon handle, or press Enter to move it">
+                <rect x="-16" y="-118" width="32" height="136" fill="transparent"/>
+                <rect x="-6" y="-108" width="12" height="102" rx="6" fill="#fff" fill-opacity=".22" stroke="#fff" stroke-opacity=".9" stroke-width="2.5"/>
+                <circle cx="0" cy="0" r="10" fill="#ff4d4d" stroke="#fff" stroke-opacity=".9" stroke-width="2.5"/>
+                <rect id="slMerc" x="-3" y="-40" width="6" height="40" fill="#ff4d4d"/>
+                <path d="M9 -96h7M9 -76h7M9 -56h7M9 -36h7M9 -16h7" stroke="#fff" stroke-opacity=".75" stroke-width="2"/>
+              </g>
+              <circle id="ringProbe" class="hint-ring" cx="550" cy="340" r="40" fill="none" style="display:none"/>
+              <circle id="ringSpoons" class="hint-ring" cx="110" cy="332" r="60" fill="none" style="display:none"/>
+            </svg>
+            <p class="rotate-hint" aria-hidden="true">Tip: turn your phone sideways for a bigger lab.</p>
+            <div class="stage-bar">
+              <button type="button" class="chip" id="btn-pause-1" aria-pressed="false"><svg class="ico"><use href="#i-play"/></svg><span>Pause</span></button>
+              <button type="button" class="chip toggle on" id="btn-ff-1" aria-pressed="true"><span>Speed ×4</span></button>
+              <button type="button" class="chip" id="btn-reset-1"><svg class="ico"><use href="#i-back"/></svg><span>Reset</span></button>
+            </div>
+          </div>
+
+          <aside class="lab3-panel" aria-label="Spoon experiment steps">
+            <h3>Your mission</h3>
+            <ol class="steps3" id="steps-1">
+              <li data-step="1"><span class="num">1</span><span>Predict which spoon will transfer heat best.</span></li>
+              <li data-step="2"><span class="num">2</span><span>Drag all three spoons into the boiling water.</span></li>
+              <li data-step="3"><span class="num">3</span><span>Wait until the clock shows 1:00. Heat takes time to travel!</span></li>
+              <li data-step="4"><span class="num">4</span><span>Put the thermometer on each handle tip and read it.</span></li>
+              <li data-step="5"><span class="num">5</span><span>Answer the questions.</span></li>
+            </ol>
+
+            <div class="predict" id="pred-1">
+              <p><b>Your prediction:</b> which spoon will have the hottest handle?</p>
+              <div class="opts" role="radiogroup" aria-label="Prediction">
+                <button type="button" class="chip" data-pred="metal" role="radio" aria-checked="false"><span class="sw sw-metal"></span>Metal</button>
+                <button type="button" class="chip" data-pred="wood" role="radio" aria-checked="false"><span class="sw sw-wood"></span>Wood</button>
+                <button type="button" class="chip" data-pred="plastic" role="radio" aria-checked="false"><span class="sw sw-plastic"></span>Plastic</button>
+              </div>
+            </div>
+
+            <div class="qcard" id="q1" hidden>
+              <p class="q"><b>Question 1.</b> Which material transfers heat more effectively: metal or wood?</p>
+              <div class="opts">
+                <button type="button" class="chip" data-ans="metal"><span class="sw sw-metal"></span>Metal</button>
+                <button type="button" class="chip" data-ans="wood"><span class="sw sw-wood"></span>Wood</button>
+              </div>
+              <p class="qfeed" role="status"></p>
+            </div>
+            <div class="qcard" id="q2" hidden>
+              <p class="q"><b>Question 2.</b> How does heat travel along the metal spoon?</p>
+              <div class="opts col">
+                <button type="button" class="chip" data-ans="vib">Particles vibrate and pass energy to their neighbours. They stay in place.</button>
+                <button type="button" class="chip" data-ans="travel">Hot particles from the water travel up the spoon to the handle.</button>
+                <button type="button" class="chip" data-ans="air">Hot air carries the heat up the spoon.</button>
+              </div>
+              <p class="qfeed" role="status"></p>
+            </div>
+            <div class="keycard" id="key-1" hidden>
+              <h4>Key idea</h4>
+              <p><b>Conduction</b> moves heat through a solid. Particles vibrate and pass energy to their neighbours, but the material itself does not move.</p>
+              <p>Metals are good <b>thermal conductors</b>. Wood and plastic are poor conductors, called <b>thermal insulators</b>.</p>
+              <button type="button" class="btn" id="btn-to-part2"><span>Part 2: Iron vs Copper</span><svg class="ico"><use href="#i-play"/></svg></button>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <!-- ================= PART 2: RODS ================= -->
+      <div class="part" id="part-2">
+        <div class="lab3">
+          <div class="lab3-stage">
+            <svg class="lab3-svg" id="svg-rods" viewBox="0 0 640 420" role="group" aria-label="Iron and copper rods with wax pins above a burner">
+              <rect class="stn-floor" x="-400" y="392" width="1440" height="200"/>
+              <g aria-hidden="true">
+                <rect x="62" y="226" width="12" height="166" rx="3" fill="#5b6c86"/><rect x="62" y="222" width="34" height="9" rx="3" fill="#7d8fae"/>
+                <rect x="566" y="226" width="12" height="166" rx="3" fill="#5b6c86"/><rect x="544" y="222" width="34" height="9" rx="3" fill="#7d8fae"/>
+                <rect x="44" y="388" width="48" height="6" rx="3" fill="#3f4d66"/><rect x="548" y="388" width="48" height="6" rx="3" fill="#3f4d66"/>
+              </g>
+              <g id="rodsBody"></g>
+              <text x="190" y="196" text-anchor="middle" class="rod-lab" style="fill:#c9d4e8">IRON</text>
+              <text x="450" y="196" text-anchor="middle" class="rod-lab" style="fill:#ffb06b">COPPER</text>
+              <g id="pinNums" aria-hidden="true"></g>
+              <g id="pins"></g>
+
+              <!-- drop zone + burner -->
+              <ellipse id="burnerZone" cx="320" cy="372" rx="52" ry="14" fill="none" stroke="#ffd23f" stroke-width="3" stroke-dasharray="8 6" class="zone"/>
+              <g id="burner2" class="touchable" role="button" tabindex="0" aria-pressed="false" aria-label="Burner. Drag it under the ends of the rods, or press Enter to move it">
+                <rect x="-34" y="-130" width="68" height="152" fill="transparent"/>
+                <ellipse cx="0" cy="14" rx="30" ry="8" fill="#46566e" stroke="#26334a" stroke-width="2"/>
+                <rect x="-9" y="-70" width="18" height="84" rx="3" fill="#5d6c85" stroke="#26334a" stroke-width="1.5"/>
+                <rect x="-13" y="-76" width="26" height="9" rx="3" fill="#7b8aa3"/>
+                <path id="flame2" d="M0 -76 C-12 -84 -12 -96 -5 -106 C-4 -100 -1 -99 0 -102 C0 -110 4 -112 3 -122 C14 -108 14 -86 0 -76Z" fill="#ff8a1f"/>
+                <path id="flameCore2" d="M0 -76 C-6 -80 -6 -88 -1 -94 C4 -88 6 -81 0 -76Z" fill="#ffe27a"/>
+              </g>
+
+              <g id="rlPanel" aria-hidden="true" style="pointer-events:none">
+                <rect x="250" y="10" width="140" height="52" rx="12" fill="#06122a" stroke="#27d3f0" stroke-width="2.5"/>
+                <text x="264" y="30" class="p-label">TIME</text>
+                <text id="rlTime" x="264" y="54" class="p-val" style="font-size:24px">0:00</text>
+                <text id="rlSpeed" x="378" y="30" text-anchor="end" class="p-label" style="fill:#ffd23f">×4</text>
+              </g>
+              <circle id="ringBurner" class="hint-ring" cx="320" cy="372" r="46" fill="none" style="display:none"/>
+            </svg>
+            <p class="rotate-hint" aria-hidden="true">Tip: turn your phone sideways for a bigger lab.</p>
+            <div class="stage-bar">
+              <button type="button" class="chip toggle" id="btn-light" aria-pressed="false"><svg class="ico"><use href="#i-flame"/></svg><span>Burner: OFF</span></button>
+              <button type="button" class="chip" id="btn-pause-2" aria-pressed="false"><svg class="ico"><use href="#i-play"/></svg><span>Pause</span></button>
+              <button type="button" class="chip toggle on" id="btn-ff-2" aria-pressed="true"><span>Speed ×4</span></button>
+              <button type="button" class="chip" id="btn-reset-2"><svg class="ico"><use href="#i-back"/></svg><span>Reset</span></button>
+            </div>
+          </div>
+
+          <aside class="lab3-panel" aria-label="Rods experiment steps">
+            <h3>Your mission</h3>
+            <ol class="steps3" id="steps-2">
+              <li data-step="1"><span class="num">1</span><span>Predict which rod will drop its pins first.</span></li>
+              <li data-step="2"><span class="num">2</span><span>Drag the burner under the ends of both rods.</span></li>
+              <li data-step="3"><span class="num">3</span><span>Light the burner. Wax melts and the pins fall. Watch the times!</span></li>
+              <li data-step="4"><span class="num">4</span><span>Answer the conclusion question.</span></li>
+            </ol>
+
+            <div class="predict" id="pred-2">
+              <p><b>Your prediction:</b> which rod will drop its pins first?</p>
+              <div class="opts" role="radiogroup" aria-label="Prediction">
+                <button type="button" class="chip" data-pred="iron" role="radio" aria-checked="false"><span class="sw sw-iron"></span>Iron</button>
+                <button type="button" class="chip" data-pred="copper" role="radio" aria-checked="false"><span class="sw sw-copper"></span>Copper</button>
+              </div>
+            </div>
+
+            <table class="ttable" aria-label="Table 1: time for each pin to fall, in seconds">
+              <caption>Table (1): time for a pin to fall (s)</caption>
+              <thead><tr><th>Pin</th><th>1</th><th>2</th><th>3</th><th>4</th></tr></thead>
+              <tbody>
+                <tr><th>Iron rod</th><td id="t-iron-1">–</td><td id="t-iron-2">–</td><td id="t-iron-3">–</td><td id="t-iron-4">–</td></tr>
+                <tr><th>Copper rod</th><td id="t-copper-1">–</td><td id="t-copper-2">–</td><td id="t-copper-3">–</td><td id="t-copper-4">–</td></tr>
+              </tbody>
+            </table>
+
+            <div class="qcard" id="q3" hidden>
+              <p class="q"><b>Conclusion.</b> Which metal is the better thermal conductor?</p>
+              <div class="opts">
+                <button type="button" class="chip" data-ans="iron"><span class="sw sw-iron"></span>Iron</button>
+                <button type="button" class="chip" data-ans="copper"><span class="sw sw-copper"></span>Copper</button>
+              </div>
+              <p class="qfeed" role="status"></p>
+            </div>
+            <div class="keycard" id="key-2" hidden>
+              <h4>Key ideas</h4>
+              <p><b>Thermal conductivity</b> measures how well a substance conducts heat. Metals are good <b>thermal conductors</b>; wood and plastic are <b>thermal insulators</b>.</p>
+              <p><b>Real life:</b> cooking pots are metal, but their handles are plastic or wood.</p>
+              <p><b>Did you know?</b> Diamond is the best thermal conductor among natural elements, followed by silver, then copper.</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <footer class="s2-foot s3-foot">
+        <div class="tip s2-tip" role="status">
+          <img id="s3-avatar" src="assets/images/professor.webp" alt="" draggable="false">
+          <p id="s3-tip-text">Make your prediction, then start the experiment!</p>
+          <span id="s3-tip-sr" class="sr-only" aria-live="polite"></span>
+        </div>
+        <button class="btn big locked" id="btn-next3" type="button" aria-disabled="true">
+          <span id="next3-label">Finish both parts</span><svg class="ico"><use href="#i-lock"/></svg>
+        </button>
+      </footer>
+    </section>
+
+        <!-- ============ SCENE 4: CONVECTION LAB ============ -->
+    <section class="scene" id="scene-4" aria-labelledby="s4-title">
+      <div class="wall" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+
+      <header class="s3-head">
+        <div>
+          <p class="eyebrow">Mission 3 &bull; Heat transfer by convection</p>
+          <h2 id="s4-title">Convection Lab</h2>
+        </div>
+        <div class="part-tabs" role="tablist" aria-label="Experiment parts">
+          <button type="button" class="part-tab active" role="tab" data-part="1" aria-selected="true"><b>1</b><span>The Heating Water Experiment</span><svg class="ico tick"><use href="#i-check"/></svg></button>
+          <button type="button" class="part-tab locked" role="tab" data-part="2" aria-selected="false" aria-disabled="true"><b>2</b><span>Convection in the Air</span><svg class="ico lockic"><use href="#i-lock"/></svg><svg class="ico tick"><use href="#i-check"/></svg></button>
+        </div>
+      </header>
+
+      <!-- ================= PART 1: WATER ================= -->
+      <div class="part active" id="part-4a">
+        <div class="lab3">
+          <div class="lab3-stage">
+            <svg class="lab3-svg" id="svg-conv2" viewBox="0 0 640 420" role="group" aria-label="Convection experiment: a beaker of water on a tripod above a burner, with a crystal dish">
+              <defs>
+                <linearGradient id="gCv2Water" x1="0" y1="0" x2="0" y2="1"><stop id="cv2Top" offset="0" stop-color="#8fe3ff"/><stop id="cv2Bot" offset="1" stop-color="#34a9e8"/></linearGradient>
+                <linearGradient id="gCv2Glass" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".15" stop-color="#fff" stop-opacity=".08"/><stop offset=".85" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#fff" stop-opacity=".38"/></linearGradient>
+                <linearGradient id="gLegend" x1="0" x2="1"><stop offset="0" stop-color="#4fa6ff"/><stop offset=".5" stop-color="#ffb23f"/><stop offset="1" stop-color="#ff3b1f"/></linearGradient>
+                <clipPath id="clipCv2"><rect x="194" y="84" width="252" height="232" rx="4"/></clipPath>
+                <marker id="arrO2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ff7a14"/></marker>
+                <marker id="arrB2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ffffff"/></marker>
+              </defs>
+              <rect class="stn-floor" x="-400" y="392" width="1440" height="200"/>
+              <g aria-hidden="true" stroke="#46566e" stroke-linecap="round">
+                <path d="M200 330 L184 392 M440 330 L456 392" stroke-width="7" fill="none"/>
+                <rect x="172" y="324" width="296" height="7" rx="3" fill="#46566e" stroke="none"/>
+              </g>
+              <g id="burner4" role="button" tabindex="0" aria-pressed="false" aria-label="Burner. Click to switch on" class="touchable">
+                <rect x="270" y="330" width="100" height="62" fill="transparent"/>
+                <rect x="296" y="382" width="48" height="10" rx="4" fill="#7b8aa3"/>
+                <rect x="312" y="362" width="16" height="21" fill="#5d6c85"/>
+                <path id="flame4" d="M320 364 C304 359 305 347 313 340 C314 345 318 347 320 344 C320 337 324 334 323 328 C335 338 337 356 320 364Z" fill="#ff8a1f"/>
+                <path id="flameCore4" d="M320 364 C312 361 313 353 318 347 C324 353 327 360 320 364Z" fill="#ffe27a"/>
+              </g>
+              <circle id="ringBurner4" class="hint-ring" cx="320" cy="360" r="40" fill="none"/>
+
+              <g clip-path="url(#clipCv2)">
+                <rect x="194" y="84" width="252" height="232" fill="url(#gCv2Water)" opacity=".9"/>
+                <g id="cv2Parts"></g>
+                <g id="cv2Dye"></g>
+                <g id="cv2Arrows" opacity="0" fill="none" stroke-width="5" stroke-linecap="round">
+                  <path d="M320 296 L320 140" stroke="#ff7a14" marker-end="url(#arrO2)"/>
+                  <path d="M312 112 Q272 112 238 132" stroke="#ff7a14" marker-end="url(#arrO2)"/>
+                  <path d="M328 112 Q368 112 402 132" stroke="#ff7a14" marker-end="url(#arrO2)"/>
+                  <path d="M222 146 L222 266" stroke="#ffffff" marker-end="url(#arrB2)"/>
+                  <path d="M418 146 L418 266" stroke="#ffffff" marker-end="url(#arrB2)"/>
+                  <path d="M232 296 Q272 304 304 300" stroke="#ffffff" marker-end="url(#arrB2)"/>
+                  <path d="M408 296 Q368 304 336 300" stroke="#ffffff" marker-end="url(#arrB2)"/>
+                </g>
+              </g>
+              <path d="M190,50 L190,314 Q190,320 196,320 L444,320 Q450,320 450,314 L450,50" fill="url(#gCv2Glass)" stroke="#fff" stroke-opacity=".8" stroke-width="4" style="pointer-events:none"/>
+              <path d="M182 50 H458" stroke="#fff" stroke-opacity=".85" stroke-width="4" stroke-linecap="round" style="pointer-events:none"/>
+              <path d="M200 140h12M200 200h12M200 260h12" stroke="#fff" stroke-opacity=".5" stroke-width="2" style="pointer-events:none"/>
+
+              <g id="cv2Labels" opacity="0" aria-hidden="true">
+                <text x="105" y="190" text-anchor="middle" class="stn-note" style="fill:#d9f3ff">Cool water</text>
+                <text x="105" y="207" text-anchor="middle" class="stn-note" style="fill:#d9f3ff">sinks ↓</text>
+                <text x="548" y="250" text-anchor="middle" class="stn-note" style="fill:#ffb36b">Warm water</text>
+                <text x="548" y="267" text-anchor="middle" class="stn-note" style="fill:#ffb36b">rises ↑</text>
+              </g>
+
+              <!-- crystal dish (potassium permanganate) -->
+              <g aria-hidden="true"><ellipse cx="96" cy="388" rx="48" ry="9" fill="#c9d4e8" stroke="#7d8fae" stroke-width="2"/><ellipse cx="96" cy="385" rx="38" ry="6" fill="#e8eef8"/></g>
+              <text x="96" y="352" text-anchor="middle" class="stn-note">CRYSTAL</text>
+              <g id="crystal" role="button" tabindex="0" aria-label="Purple potassium permanganate crystal. Drag it into the water, or press Enter to drop it" class="touchable">
+                <rect x="-22" y="-22" width="44" height="44" fill="transparent"/>
+                <path d="M-9 4 L-4 -9 L6 -8 L10 3 L2 10 Z" fill="#8a1fd6" stroke="#d9a6ff" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M-4 -9 L0 0 L10 3 M0 0 L2 10" stroke="#d9a6ff" stroke-width="1.3" fill="none" opacity=".8"/>
+              </g>
+              <circle id="ringCrystal" class="hint-ring" cx="96" cy="372" r="30" fill="none" style="display:none"/>
+
+              <!-- read-outs -->
+              <g aria-hidden="true" style="pointer-events:none">
+                <rect x="470" y="14" width="160" height="86" rx="12" fill="#06122a" stroke="#27d3f0" stroke-width="2.5"/>
+                <text x="484" y="36" class="p-label" style="font-size:11px">WATER TEMPERATURE</text>
+                <text id="cv2Temp" x="484" y="76" class="p-val" style="font-size:36px">25°C</text>
+                <text id="cv2Status" x="484" y="94" class="p-label" style="fill:#9fb6e8;font-size:11px">HEATER OFF</text>
+                <rect x="470" y="110" width="160" height="62" rx="12" fill="#06122a" stroke="#ffd23f" stroke-width="2"/>
+                <text x="484" y="130" class="p-label">PARTICLE COLOUR</text>
+                <rect x="484" y="140" width="132" height="10" rx="5" fill="url(#gLegend)"/>
+                <text x="484" y="166" class="p-note" style="font-size:10.5px">COOLER</text><text x="616" y="166" text-anchor="end" class="p-note" style="font-size:10.5px">WARMER</text>
+              </g>
+              <g id="cv2Tip" style="display:none;pointer-events:none">
+                <rect id="cv2TipBg" x="0" y="0" width="150" height="46" rx="10" fill="#06122a" stroke="#ffd23f" stroke-width="2.5"/>
+                <text id="cv2TipA" x="10" y="19" class="p-val" style="font-size:14px"></text>
+                <text id="cv2TipB" x="10" y="36" class="p-note"></text>
+              </g>
+            </svg>
+            <p class="rotate-hint" aria-hidden="true">Tip: turn your phone sideways for a bigger lab.</p>
+            <div class="stage-bar">
+              <button type="button" class="chip toggle" id="btn-start-4" aria-pressed="false"><svg class="ico"><use href="#i-flame"/></svg><span>Start</span></button>
+              <button type="button" class="chip" id="btn-pause-4" aria-pressed="false"><svg class="ico"><use href="#i-play"/></svg><span>Pause</span></button>
+              <button type="button" class="chip" id="btn-reset-4"><svg class="ico"><use href="#i-back"/></svg><span>Reset</span></button>
+            </div>
+          </div>
+
+          <aside class="lab3-panel" aria-label="Water experiment steps">
+            <h3>Your mission</h3>
+            <ol class="steps3" id="steps-4a">
+              <li data-step="1"><span class="num">1</span><span>Press Start (or tap the burner) to heat the water.</span></li>
+              <li data-step="2"><span class="num">2</span><span>Watch the colours. What happens to the water near the flame?</span></li>
+              <li data-step="3"><span class="num">3</span><span>Drop the purple crystal into the water to track the movement.</span></li>
+              <li data-step="4"><span class="num">4</span><span>Press Pause, then tap two particles to inspect them.</span></li>
+              <li data-step="5"><span class="num">5</span><span>Answer the question.</span></li>
+            </ol>
+            <div class="qcard" id="q4a" hidden>
+              <p class="q"><b>Question.</b> Which way does the warmer water move, and what does the cooler water do?</p>
+              <div class="opts col">
+                <button type="button" class="chip" data-ans="up">Warmer water rises, and cooler water moves down.</button>
+                <button type="button" class="chip" data-ans="down">Warmer water sinks, and cooler water moves up.</button>
+                <button type="button" class="chip" data-ans="stay">Neither of them moves. Only the heat moves.</button>
+              </div>
+              <p class="qfeed" role="status"></p>
+            </div>
+            <div class="keycard" id="key-4a" hidden>
+              <h4>Key idea</h4>
+              <p><b>Convection</b> is heat transfer by the movement of <b>liquids or gases</b>. Heated particles move faster and spread out, so the warm fluid becomes <b>less dense</b> and rises. Cooler, <b>denser</b> fluid sinks. This circulation is a <b>convection current</b>.</p>
+              <p>Convection cannot happen in solids, because their particles cannot flow.</p>
+              <button type="button" class="btn" id="btn-to-part4b"><span>Part 2: Convection in the Air</span><svg class="ico"><use href="#i-play"/></svg></button>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <!-- ================= PART 2: SEA BREEZE ================= -->
+      <div class="part" id="part-4b">
+        <div class="lab3">
+          <div class="lab3-stage">
+            <svg class="lab3-svg" id="svg-breeze" viewBox="0 0 640 420" role="group" aria-label="Sea breeze: the Sun warms the land faster than the sea, so air circulates">
+              <defs>
+                <linearGradient id="gSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d6fd0"/><stop offset="1" stop-color="#9ad6ff"/></linearGradient>
+                <linearGradient id="gSea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f9be0"/><stop offset="1" stop-color="#1b5fa8"/></linearGradient>
+                <linearGradient id="gLand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6c47a"/><stop offset="1" stop-color="#b98a45"/></linearGradient>
+                <radialGradient id="gSunB"><stop offset="0" stop-color="#fff3a0"/><stop offset=".6" stop-color="#ffc93a"/><stop offset="1" stop-color="#ff8a1f"/></radialGradient>
+                <radialGradient id="gSunBGlow"><stop offset="0" stop-color="#ffd66b" stop-opacity=".8"/><stop offset="1" stop-color="#ffd66b" stop-opacity="0"/></radialGradient>
+                <marker id="arrO3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ff7a14"/></marker>
+                <marker id="arrB3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ffffff"/></marker>
+              </defs>
+              <rect width="640" height="420" fill="url(#gSky)"/>
+              <circle id="sunGlowB" cx="560" cy="52" r="78" fill="url(#gSunBGlow)" opacity="0"/>
+              <g id="sunB" role="button" tabindex="0" aria-pressed="false" aria-label="The Sun. Click to switch on" class="touchable">
+                <circle cx="560" cy="52" r="42" fill="transparent"/>
+                <g id="sunBRays" stroke="#ffc93a" stroke-width="4" stroke-linecap="round"></g>
+                <circle cx="560" cy="52" r="26" fill="url(#gSunB)"/>
+              </g>
+              <circle id="ringSunB" class="hint-ring" cx="560" cy="52" r="40" fill="none"/>
+
+              <rect x="0" y="292" width="320" height="130" fill="url(#gSea)"/>
+              <path d="M0 304 q20 -8 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0" stroke="#fff" stroke-opacity=".5" stroke-width="2.5" fill="none"/>
+              <rect x="320" y="292" width="320" height="130" fill="url(#gLand)"/>
+              <path d="M320 292 q40 -22 120 -18 t200 18 Z" fill="#cfa862"/>
+              <g aria-hidden="true"><rect x="520" y="248" width="46" height="44" fill="#f1ede4" stroke="#8a7a5a" stroke-width="2"/><path d="M514 250 L543 224 L572 250Z" fill="#c9533b" stroke="#7a2e1f" stroke-width="2"/><rect x="536" y="266" width="14" height="26" fill="#7a5a3a"/></g>
+
+              <g id="breezeAir"></g>
+              <g id="breezeArrows" opacity="0" fill="none" stroke-width="6" stroke-linecap="round" style="pointer-events:none">
+                <path d="M190 262 L420 262" stroke="#ffffff" marker-end="url(#arrB3)"/>
+                <path d="M470 88 L200 88" stroke="#ff7a14" marker-end="url(#arrO3)"/>
+                <path d="M470 252 L470 120" stroke="#ff7a14" marker-end="url(#arrO3)"/>
+                <path d="M150 112 L150 240" stroke="#ffffff" marker-end="url(#arrB3)"/>
+              </g>
+              <g id="breezeLabels" opacity="0" aria-hidden="true" style="pointer-events:none">
+                <text x="305" y="252" text-anchor="middle" class="stn-note" style="fill:#fff">SEA BREEZE</text>
+                <text x="335" y="78" text-anchor="middle" class="stn-note" style="fill:#fff3d0">warm air flows towards the sea</text>
+              </g>
+
+              <g aria-hidden="true" style="pointer-events:none">
+                <rect x="30" y="330" width="130" height="62" rx="12" fill="#06122a" stroke="#27d3f0" stroke-width="2.5"/>
+                <text x="44" y="352" class="p-label">SEA</text><text id="seaT" x="44" y="382" class="p-val" style="font-size:26px">25°C</text>
+                <rect x="480" y="330" width="130" height="62" rx="12" fill="#06122a" stroke="#ff8a1f" stroke-width="2.5"/>
+                <text x="494" y="352" class="p-label" style="fill:#ffb36b">LAND</text><text id="landT" x="494" y="382" class="p-val" style="font-size:26px">25°C</text>
+                <text x="320" y="360" text-anchor="middle" class="stn-note" style="fill:#fff;font-size:11px">LAND WARMS UP FASTER THAN THE SEA</text>
+              </g>
+            </svg>
+            <p class="rotate-hint" aria-hidden="true">Tip: turn your phone sideways for a bigger lab.</p>
+            <div class="stage-bar">
+              <button type="button" class="chip toggle" id="btn-sun-4" aria-pressed="false"><svg class="ico"><use href="#i-sun"/></svg><span>Sun: OFF</span></button>
+              <button type="button" class="chip" id="btn-pause-4b" aria-pressed="false"><svg class="ico"><use href="#i-play"/></svg><span>Pause</span></button>
+              <button type="button" class="chip toggle on" id="btn-ff-4b" aria-pressed="true"><span>Speed ×4</span></button>
+              <button type="button" class="chip" id="btn-reset-4b"><svg class="ico"><use href="#i-back"/></svg><span>Reset</span></button>
+            </div>
+          </div>
+
+          <aside class="lab3-panel" aria-label="Sea breeze steps">
+            <h3>Your mission</h3>
+            <ol class="steps3" id="steps-4b">
+              <li data-step="1"><span class="num">1</span><span>Switch on the Sun.</span></li>
+              <li data-step="2"><span class="num">2</span><span>Compare the land and sea temperatures. Which warms faster?</span></li>
+              <li data-step="3"><span class="num">3</span><span>Watch the air near the ground and high above it.</span></li>
+              <li data-step="4"><span class="num">4</span><span>Answer the question.</span></li>
+            </ol>
+            <div class="qcard" id="q4b" hidden>
+              <p class="q"><b>Question.</b> During the day at the beach, the wind near the ground blows from...</p>
+              <div class="opts">
+                <button type="button" class="chip" data-ans="sea">the sea to the land</button>
+                <button type="button" class="chip" data-ans="land">the land to the sea</button>
+              </div>
+              <p class="qfeed" role="status"></p>
+            </div>
+            <div class="keycard" id="key-4b" hidden>
+              <h4>Key ideas</h4>
+              <p>Warm air over the land <b>rises</b>. Cooler air from the sea moves in to take its place. This is a <b>sea breeze</b>: a convection current in a gas.</p>
+              <p><b>Real life:</b> a space heater warms a room by convection, and eagles soar on rising columns of warm air.</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <footer class="s2-foot s3-foot">
+        <div class="tip s2-tip" role="status">
+          <img id="s4-avatar" src="assets/images/professor.webp" alt="" draggable="false">
+          <p id="s4-tip-text">Press Start to heat the water!</p>
+          <span id="s4-tip-sr" class="sr-only" aria-live="polite"></span>
+        </div>
+        <button class="btn big locked" id="btn-next4" type="button" aria-disabled="true">
+          <span id="next4-label">Finish both parts</span><svg class="ico"><use href="#i-lock"/></svg>
+        </button>
+      </footer>
+    </section>
+
+        <!-- ============ SCENE 5: RADIATION LAB ============ -->
+    <section class="scene" id="scene-5" aria-labelledby="s5-title">
+      <div class="wall" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+
+      <header class="s3-head">
+        <div>
+          <p class="eyebrow">Mission 4 &bull; Heat transfer by radiation</p>
+          <h2 id="s5-title">Radiation Lab</h2>
+        </div>
+        <div class="part-tabs" role="tablist" aria-label="Experiment parts">
+          <button type="button" class="part-tab active" role="tab" data-part="1" aria-selected="true"><b>1</b><span>The Sun and the Earth</span><svg class="ico tick"><use href="#i-check"/></svg></button>
+          <button type="button" class="part-tab locked" role="tab" data-part="2" aria-selected="false" aria-disabled="true"><b>2</b><span>Dark or Shiny?</span><svg class="ico lockic"><use href="#i-lock"/></svg><svg class="ico tick"><use href="#i-check"/></svg></button>
+        </div>
+      </header>
+
+      <!-- ================= PART 1: SUN AND EARTH ================= -->
+      <div class="part active" id="part-5a">
+        <div class="lab3">
+          <div class="lab3-stage">
+            <svg class="lab3-svg" id="svg-sun" viewBox="0 0 640 420" role="group" aria-label="The Sun, the Earth and an object in space. Energy travels across empty space as radiation">
+              <defs>
+                <radialGradient id="gSun5"><stop offset="0" stop-color="#fff6b0"/><stop offset=".6" stop-color="#ffc93a"/><stop offset="1" stop-color="#ff7a14"/></radialGradient>
+                <radialGradient id="gSunGlow5"><stop offset="0" stop-color="#ffd66b" stop-opacity=".85"/><stop offset="1" stop-color="#ffd66b" stop-opacity="0"/></radialGradient>
+                <radialGradient id="gEarth5" cx=".35" cy=".3"><stop offset="0" stop-color="#6fd0ff"/><stop offset="1" stop-color="#1b5fb0"/></radialGradient>
+                <radialGradient id="gEarthGlow5"><stop offset="0" stop-color="#ffb36b" stop-opacity=".9"/><stop offset="1" stop-color="#ffb36b" stop-opacity="0"/></radialGradient>
+              </defs>
+              <rect width="640" height="420" fill="#050d1f"/>
+              <g id="stars5" aria-hidden="true"></g>
+              <g id="air5" aria-hidden="true"></g>
+
+              <circle id="sunGlow5" cx="70" cy="170" r="100" fill="url(#gSunGlow5)" opacity="0"/>
+              <g id="sun5" role="button" tabindex="0" aria-pressed="false" aria-label="The Sun. Click to switch on" class="touchable">
+                <circle cx="70" cy="170" r="52" fill="transparent"/>
+                <g id="sun5Rays" stroke="#ffc93a" stroke-width="4" stroke-linecap="round"></g>
+                <circle cx="70" cy="170" r="38" fill="url(#gSun5)"/>
+              </g>
+              <circle id="ringSun5" class="hint-ring" cx="70" cy="170" r="54" fill="none"/>
+              <text x="70" y="236" text-anchor="middle" class="stn-note">SUN</text>
+
+              <circle id="earthGlow5" cx="575" cy="170" r="62" fill="url(#gEarthGlow5)" opacity="0"/>
+              <g aria-hidden="true">
+                <circle cx="575" cy="170" r="34" fill="url(#gEarth5)"/>
+                <path d="M556 158 q10 -12 22 -4 q6 10 -4 16 q-10 2 -18 -12z M582 182 q10 -4 14 6 q-4 12 -14 8z" fill="#4fbf6a"/>
+              </g>
+              <text x="575" y="224" text-anchor="middle" class="stn-note">EARTH</text>
+
+              <g id="raysA" fill="none" stroke="#ffd23f" stroke-width="3" stroke-linecap="round" opacity="0" style="pointer-events:none"></g>
+              <g id="raysB" fill="none" stroke="#ffd23f" stroke-width="3" stroke-linecap="round" opacity="0" style="pointer-events:none"></g>
+
+              <text id="space5" x="320" y="40" text-anchor="middle" class="stn-note" style="fill:#9fb6e8;font-size:14px">EMPTY SPACE: NO AIR</text>
+              <text id="space5b" x="320" y="58" text-anchor="middle" class="p-note">there is nothing here for the heat to travel through</text>
+
+              <!-- rail + object -->
+              <rect x="170" y="362" width="350" height="8" rx="4" fill="#27406b"/>
+              <path d="M190 376v8M345 376v8M500 376v8" stroke="#5d7396" stroke-width="2"/>
+              <text x="190" y="404" text-anchor="middle" class="p-note">NEAR</text><text x="500" y="404" text-anchor="middle" class="p-note">FAR</text>
+              <g id="obj5" role="slider" tabindex="0" aria-label="Object. Drag it along the rail, or use the left and right arrow keys" aria-valuemin="0" aria-valuemax="100" aria-valuenow="30" class="touchable">
+                <rect x="-44" y="-84" width="88" height="90" fill="transparent"/>
+                <rect id="objBody5" x="-28" y="-58" width="56" height="58" rx="8" fill="#4fa6ff" stroke="#fff" stroke-width="3"/>
+                <path d="M-18 -46 H18" stroke="#fff" stroke-opacity=".5" stroke-width="3" stroke-linecap="round"/>
+                <text id="objT5" x="0" y="-68" text-anchor="middle" class="p-val" style="font-size:18px">25°C</text>
+              </g>
+              <circle id="ringObj5" class="hint-ring" cx="0" cy="0" r="40" fill="none" style="display:none"/>
+
+              <g aria-hidden="true" style="pointer-events:none">
+                <rect x="440" y="64" width="180" height="62" rx="12" fill="#06122a" stroke="#ffd23f" stroke-width="2"/>
+                <text x="454" y="84" class="p-label" style="fill:#ffd23f">ENERGY RECEIVED</text>
+                <rect x="454" y="96" width="152" height="12" rx="6" fill="#16264a"/>
+                <rect id="energy5" x="454" y="96" width="0" height="12" rx="6" fill="#ff8a1f"/>
+                <text id="power5t" x="454" y="120" class="p-note" style="font-size:10.5px">SUN: OFF</text>
+              </g>
+            </svg>
+            <p class="rotate-hint" aria-hidden="true">Tip: turn your phone sideways for a bigger lab.</p>
+            <div class="stage-bar">
+              <button type="button" class="chip toggle" id="btn-sun-5" aria-pressed="false"><svg class="ico"><use href="#i-sun"/></svg><span>Sun: OFF</span></button>
+              <label class="chip rangechip" for="pow-5"><span>Intensity:</span> <b id="pow-5-t">Medium</b><input type="range" id="pow-5" min="1" max="3" step="1" value="2" aria-label="Sun intensity"></label>
+              <button type="button" class="chip toggle" id="btn-air-5" aria-pressed="false"><span>Air: OFF</span></button>
+              <button type="button" class="chip" id="btn-pause-5a" aria-pressed="false"><svg class="ico"><use href="#i-play"/></svg><span>Pause</span></button>
+              <button type="button" class="chip" id="btn-reset-5a"><svg class="ico"><use href="#i-back"/></svg><span>Reset</span></button>
+            </div>
+          </div>
+
+          <aside class="lab3-panel" aria-label="Sun and Earth steps">
+            <h3>Your mission</h3>
+            <ol class="steps3" id="steps-5a">
+              <li data-step="1"><span class="num">1</span><span>Switch the Sun on and watch the energy waves.</span></li>
+              <li data-step="2"><span class="num">2</span><span>Drag the object close to the Sun, then far away. Compare its temperature.</span></li>
+              <li data-step="3"><span class="num">3</span><span>Switch the Sun off, then on again.</span></li>
+              <li data-step="4"><span class="num">4</span><span>Switch Air ON. Does the heating change?</span></li>
+              <li data-step="5"><span class="num">5</span><span>Solve the challenge.</span></li>
+            </ol>
+            <div class="qcard" id="ch5" hidden>
+              <p class="q"><b>Challenge.</b> How does heat from the Sun reach the Earth through space? Drag the correct method into the space between them (or tap a card, then tap the box).</p>
+              <div class="rcards" id="rcards">
+                <button type="button" class="rcard" data-m="conduction" data-silent>Conduction</button>
+                <button type="button" class="rcard" data-m="convection" data-silent>Convection</button>
+                <button type="button" class="rcard" data-m="radiation" data-silent>Radiation</button>
+              </div>
+              <div class="dropzone" id="zone5" tabindex="0" role="button" aria-label="Drop zone: the space between the Sun and the Earth"><span id="zone5t">Space between the Sun and the Earth</span></div>
+              <p class="qfeed" role="status"></p>
+            </div>
+            <div class="keycard" id="key-5a" hidden>
+              <h4>Key idea</h4>
+              <p><b>Radiation</b> is heat transfer by <b>waves</b> (infrared and light). It <b>does not need any material</b> to travel through, so it can cross empty space. This is how the Sun's heat reaches the Earth.</p>
+              <p>Adding air did not change how much energy the object received.</p>
+              <button type="button" class="btn" id="btn-to-part5b"><span>Part 2: Dark or Shiny?</span><svg class="ico"><use href="#i-play"/></svg></button>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <!-- ================= PART 2: DARK vs SHINY ================= -->
+      <div class="part" id="part-5b">
+        <div class="lab3">
+          <div class="lab3-stage">
+            <svg class="lab3-svg" id="svg-dark" viewBox="0 0 640 420" role="group" aria-label="A heat lamp shining on a black can and a shiny silver can">
+              <defs>
+                <linearGradient id="gSilver" x1="0" x2="1"><stop offset="0" stop-color="#8d98ab"/><stop offset=".3" stop-color="#f4f7fb"/><stop offset=".6" stop-color="#c3ccda"/><stop offset="1" stop-color="#7c879a"/></linearGradient>
+                <linearGradient id="gBlack" x1="0" x2="1"><stop offset="0" stop-color="#0c0c10"/><stop offset=".35" stop-color="#34353f"/><stop offset="1" stop-color="#0c0c10"/></linearGradient>
+                <radialGradient id="gLampGlow"><stop offset="0" stop-color="#ff9a3a" stop-opacity=".7"/><stop offset="1" stop-color="#ff9a3a" stop-opacity="0"/></radialGradient>
+              </defs>
+              <rect class="stn-floor" x="-400" y="360" width="1440" height="200"/>
+              <circle id="lampGlow5" cx="320" cy="84" r="90" fill="url(#gLampGlow)" opacity="0"/>
+              <g id="lamp5" role="button" tabindex="0" aria-pressed="false" aria-label="Heat lamp. Click to switch on" class="touchable">
+                <rect x="268" y="30" width="104" height="70" fill="transparent"/>
+                <path d="M290 36 h60 l22 44 h-104z" fill="#5d6c85" stroke="#9fb0cc" stroke-width="3" stroke-linejoin="round"/>
+                <ellipse id="bulb5" cx="320" cy="82" rx="26" ry="9" fill="#7a5a4a"/>
+                <path d="M320 30 v-20" stroke="#9fb0cc" stroke-width="4"/>
+              </g>
+              <circle id="ringLamp5" class="hint-ring" cx="320" cy="64" r="48" fill="none"/>
+
+              <g id="raysD" fill="none" stroke="#ff9a3a" stroke-width="3" stroke-linecap="round" opacity="0" style="pointer-events:none"></g>
+              <g id="refl" fill="none" stroke="#e8f3ff" stroke-width="3" stroke-linecap="round" stroke-dasharray="7 7" opacity="0" style="pointer-events:none">
+                <path d="M455 214 L520 160"/><path d="M485 214 L560 190"/><path d="M425 214 L440 150"/>
+              </g>
+
+              <rect x="110" y="340" width="420" height="16" rx="6" fill="#5b4630"/>
+              <!-- black can -->
+              <g aria-hidden="true">
+                <rect id="canBlack" x="160" y="220" width="86" height="120" rx="10" fill="url(#gBlack)" stroke="#fff" stroke-opacity=".6" stroke-width="2"/>
+                <ellipse cx="203" cy="220" rx="43" ry="9" fill="#1c1c22" stroke="#fff" stroke-opacity=".5" stroke-width="2"/>
+                <text id="blackName" x="203" y="286" text-anchor="middle" class="p-note" style="fill:#fff;font-size:12px">BLACK</text>
+              </g>
+              <!-- shiny can -->
+              <g aria-hidden="true">
+                <rect id="canShiny" x="400" y="220" width="86" height="120" rx="10" fill="url(#gSilver)" stroke="#fff" stroke-width="2"/>
+                <ellipse cx="443" cy="220" rx="43" ry="9" fill="#e8eef7" stroke="#fff" stroke-width="2"/>
+                <text id="shinyName" x="443" y="286" text-anchor="middle" class="p-note" style="fill:#1b2740;font-size:12px">SHINY</text>
+              </g>
+              <g aria-hidden="true" style="pointer-events:none">
+                <rect x="140" y="368" width="126" height="44" rx="10" fill="#06122a" stroke="#27d3f0" stroke-width="2"/>
+                <text x="152" y="384" class="p-label" style="font-size:10.5px">BLACK CAN</text><text id="tBlack" x="152" y="406" class="p-val" style="font-size:20px">25°C</text>
+                <rect x="380" y="368" width="126" height="44" rx="10" fill="#06122a" stroke="#27d3f0" stroke-width="2"/>
+                <text x="392" y="384" class="p-label" style="font-size:10.5px">SHINY CAN</text><text id="tShiny" x="392" y="406" class="p-val" style="font-size:20px">25°C</text>
+              </g>
+              <text id="camLabel" x="570" y="30" text-anchor="end" class="stn-note" style="fill:#ffd23f" opacity="0">THERMAL CAMERA ON</text>
+            </svg>
+            <p class="rotate-hint" aria-hidden="true">Tip: turn your phone sideways for a bigger lab.</p>
+            <div class="stage-bar">
+              <button type="button" class="chip toggle" id="btn-lamp-5" aria-pressed="false"><svg class="ico"><use href="#i-flame"/></svg><span>Lamp: OFF</span></button>
+              <button type="button" class="chip toggle" id="btn-cam-5" aria-pressed="false"><svg class="ico"><use href="#i-search"/></svg><span>Thermal camera: OFF</span></button>
+              <button type="button" class="chip" id="btn-pause-5b" aria-pressed="false"><svg class="ico"><use href="#i-play"/></svg><span>Pause</span></button>
+              <button type="button" class="chip toggle" id="btn-ff-5" aria-pressed="false"><span>Speed ×1</span></button>
+              <button type="button" class="chip" id="btn-reset-5b"><svg class="ico"><use href="#i-back"/></svg><span>Reset</span></button>
+            </div>
+          </div>
+
+          <aside class="lab3-panel" aria-label="Dark and shiny steps">
+            <h3>Your mission</h3>
+            <ol class="steps3" id="steps-5b">
+              <li data-step="1"><span class="num">1</span><span>Switch on the heat lamp. Both cans are the same distance away.</span></li>
+              <li data-step="2"><span class="num">2</span><span>Wait and compare the two temperatures.</span></li>
+              <li data-step="3"><span class="num">3</span><span>Turn on the thermal camera to see the heat.</span></li>
+              <li data-step="4"><span class="num">4</span><span>Answer the question.</span></li>
+            </ol>
+            <div class="qcard" id="q5b" hidden>
+              <p class="q"><b>Question.</b> Which object absorbs more heat radiation?</p>
+              <div class="opts">
+                <button type="button" class="chip" data-ans="black">The black can</button>
+                <button type="button" class="chip" data-ans="shiny">The shiny can</button>
+                <button type="button" class="chip" data-ans="same">Both the same</button>
+              </div>
+              <p class="qfeed" role="status"></p>
+            </div>
+            <div class="keycard" id="key-5b" hidden>
+              <h4>Key ideas</h4>
+              <p><b>Dark, dull surfaces</b> absorb more radiation, so they heat up faster. <b>Shiny surfaces</b> reflect most of it.</p>
+              <p><b>Real life:</b> solar water heaters have black pipes, firefighters wear shiny silver suits, and thermal cameras see infrared radiation.</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <footer class="s2-foot s3-foot">
+        <div class="tip s2-tip" role="status">
+          <img id="s5-avatar" src="assets/images/professor.webp" alt="" draggable="false">
+          <p id="s5-tip-text">Switch the Sun on!</p>
+          <span id="s5-tip-sr" class="sr-only" aria-live="polite"></span>
+        </div>
+        <button class="btn big locked" id="btn-next5" type="button" aria-disabled="true">
+          <span id="next5-label">Finish both parts</span><svg class="ico"><use href="#i-lock"/></svg>
+        </button>
+      </footer>
+    </section>
+
+        <!-- ============ SCENE 6: FINAL SCIENCE CHALLENGE ============ -->
+    <section class="scene" id="scene-6" aria-labelledby="s6-title">
+      <div class="wall" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+
+      <header class="s3-head">
+        <div>
+          <p class="eyebrow">Mission 5 &bull; Final challenge</p>
+          <h2 id="s6-title">The Final Science Challenge</h2>
+        </div>
+        <div class="s6-meta" id="s6-meta" aria-label="Progress">
+          <div class="s6-dots" id="s6-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="s6-score"><svg class="ico"><use href="#i-star"/></svg><b id="s6-stars">0</b><span>stars</span></div>
+        </div>
+      </header>
+
+      <div class="s6-wrap">
+        <!-- intro -->
+        <div class="s6-card s6-intro" id="s6-intro">
+          <svg class="ico s6-bigico"><use href="#i-trophy"/></svg>
+          <h3>Ready for the final challenge?</h3>
+          <p>Five short rounds. Sort, think and answer using everything you learned about conduction, convection and radiation. Earn up to 5 stars!</p>
+          <button class="btn big" id="btn-s6-start" type="button"><span>START CHALLENGE</span><svg class="ico"><use href="#i-play"/></svg></button>
+        </div>
+
+        <!-- play -->
+        <div class="s6-card" id="s6-play" hidden>
+          <h3 id="s6-rtitle"></h3>
+          <p class="s6-rdesc" id="s6-rdesc"></p>
+          <div id="s6-body"></div>
+          <p class="qfeed" id="s6-feed" role="status"></p>
+          <button class="btn big" id="btn-s6-next" type="button" hidden><span id="s6-next-label">Next</span><svg class="ico"><use href="#i-play"/></svg></button>
+        </div>
+
+        <!-- result -->
+        <div class="s6-card s6-result" id="s6-result" hidden>
+          <svg class="ico s6-bigico"><use href="#i-trophy"/></svg>
+          <h3 id="s6-rank">Heat Detective!</h3>
+          <div class="s6-starrow" id="s6-starrow" aria-hidden="true"><svg class="ico"><use href="#i-star"/></svg><svg class="ico"><use href="#i-star"/></svg><svg class="ico"><use href="#i-star"/></svg><svg class="ico"><use href="#i-star"/></svg><svg class="ico"><use href="#i-star"/></svg></div>
+          <p id="s6-resline">You earned 0 of 5 stars.</p>
+          <p id="s6-score">Score: 0 / 0</p>
+          <div class="s6-summary">
+            <p><b>Remember:</b></p>
+            <ul>
+              <li><b>Conduction:</b> particles of a solid vibrate and pass energy along.</li>
+              <li><b>Convection:</b> warm liquids and gases rise, cooler ones sink.</li>
+              <li><b>Radiation:</b> waves carry heat, even through empty space.</li>
+            </ul>
+          </div>
+          <div class="s6-actions">
+            <button class="btn big" id="btn-s6-cert" type="button"><svg class="ico"><use href="#i-trophy"/></svg><span>View my results report</span></button>
+            <button class="btn" id="btn-s6-again" type="button"><span>Play again</span></button>
+            <button class="btn ghost" id="btn-s6-home" type="button"><span>Back to the lab</span></button>
+          </div>
+        </div>
+      </div>
+
+      <footer class="s2-foot s3-foot">
+        <div class="tip s2-tip" role="status">
+          <img id="s6-avatar" src="assets/images/professor.webp" alt="" draggable="false">
+          <p id="s6-tip-text">Ready for the final challenge?</p>
+          <span id="s6-tip-sr" class="sr-only" aria-live="polite"></span>
+        </div>
+      </footer>
+    </section>
+
+    <!-- ============ GENERIC "NEXT MISSION" SCREEN (scenes not built yet) ============ -->
+    <section class="scene" id="scene-pending" aria-labelledby="pending-title">
+      <div class="wall" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="pending-card">
+        <div class="pending-badge"><svg class="ico"><use href="#i-flask"/></svg></div>
+        <p class="eyebrow" id="pending-eyebrow">Mission unlocked</p>
+        <h2 id="pending-title">Next mission</h2>
+        <p id="pending-text">This mission is being prepared.</p>
+        <button class="btn" id="btn-pending-back" type="button"><svg class="ico"><use href="#i-back"/></svg><span>Back to the lab</span></button>
+      </div>
+    </section>
+  </main>
+
+  <div class="cert-modal" id="report-modal" hidden role="dialog" aria-modal="true" aria-labelledby="report-title">
+    <div class="cert-card report-card">
+      <div class="cert-top">
+        <h3 id="report-title">My results report</h3>
+        <button class="icon-btn" id="btn-report-close" type="button" aria-label="Close"><span aria-hidden="true">✕</span></button>
+      </div>
+      <label class="cert-name-row"><span>Type your name</span><input id="report-name" type="text" maxlength="30" autocomplete="off" placeholder="Student name"></label>
+      <div id="report-body" class="report"></div>
+      <div class="cert-actions">
+        <button class="btn big" id="btn-report-print" type="button"><span>Print or save as PDF</span></button>
+        <button class="btn" id="btn-report-again" type="button"><span>Play again</span></button>
+        <button class="btn ghost" id="btn-report-done" type="button"><span>Close</span></button>
+      </div>
+    </div>
+  </div>
+  <!-- Scene transition wipe + toast -->
+  <div id="wipe" aria-hidden="true"><svg class="ico"><use href="#i-flame"/></svg></div>
+  <div id="toast" role="status" aria-live="polite"></div>
+</div>
+
+<script src="js/audio.js"></script>
+<script src="js/interactions.js"></script>
+<script src="js/simulations.js"></script>
+<script src="js/scene6-data.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/lang-ar.js"></script>
+<script src="js/lang-ar-6.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
